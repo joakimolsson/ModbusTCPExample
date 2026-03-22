@@ -22,6 +22,37 @@ public class ModbusTcpPacket {
         this.payload = builder.payload;
     }
 
+    public String toString() {
+
+        StringBuilder sb = new StringBuilder();
+
+        sb.append("TX → ");
+        sb.append("[TID=").append(transactionId).append("] ");
+        sb.append("[Unit=").append(unitId).append("] ");
+        sb.append("FC=").append(functionCode).append(" ");
+
+        sb.append("Addr=").append(address)
+                .append(" Qty=").append(quantity)
+                .append(" Bytes=").append(payload != null ? payload.length : 0)
+                .append("\n");
+
+        sb.append("Data: ");
+        sb.append(bytesToHex(payload));
+        sb.append("\n");
+        return sb.toString();
+    }
+
+    private String bytesToHex(byte[] data) {
+        if (data == null || data.length == 0) return "";
+
+        StringBuilder sb = new StringBuilder();
+        for (byte b : data) {
+            sb.append(String.format("%02X ", b));
+        }
+        return sb.toString().trim();
+    }
+
+
 
     public byte[] toBytes() {
         int payloadLength = payload != null ? payload.length : 0;

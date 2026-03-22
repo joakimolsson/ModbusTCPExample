@@ -12,10 +12,14 @@ public class Main {
 
 
         JTextField textField = new JTextField();
-        textField.setBounds(250, 20, 150, 20);
-        textField.setText("12345");
+        textField.setBounds(50, 20, 150, 20);
+        textField.setText("test");
         view.add(textField);
+
+
+
         view.repaint();
+
 
         // Swing Timer (runs on EDT)
         Timer timer = new Timer(1000, e -> {
@@ -27,7 +31,7 @@ public class Main {
 
 
         // tcp worker thread setup
-        TcpWorker tcpWorker = new TcpWorker(queue, host, port);
+        TcpWorker tcpWorker = new TcpWorker(queue, host, port, view);
         Thread tcpWorkerThread = new Thread(tcpWorker);
         tcpWorkerThread.setName("TCP_Worker");
         tcpWorkerThread.start();

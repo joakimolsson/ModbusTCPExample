@@ -12,12 +12,13 @@ public class TcpWorker implements Runnable{
     private DataOutputStream dataOutputStream;
     private final String STOP_SIGNAL = "STOP!!!";
     private int transactionId;
+    private ModbusGUI view;
 
-
-    public TcpWorker(Queue q, String destination_host, int destination_port) {
+    public TcpWorker(Queue q, String destination_host, int destination_port, ModbusGUI view) {
         this.destination_port = destination_port;
         this.destination_host = destination_host;
         queue = q;
+        this.view = view;
     }
 
     public void run() {
@@ -30,6 +31,11 @@ public class TcpWorker implements Runnable{
 
             // queue, blocking
             String item = queue.get();
+
+            if (item.length()%2 != 0 ) {
+                item = item + " ";
+            }
+
             //try { Thread.sleep(1000); } catch (InterruptedException ignored) {}
             //String item = "test";
 
@@ -43,8 +49,12 @@ public class TcpWorker implements Runnable{
 
             // convert to bytes
             byte[] payload = item.getBytes(java.nio.charset.StandardCharsets.US_ASCII);
+
             int quantity = payload.length/2;
             //
+            if(quantity == 0){
+                continue;
+            }
 
 
             ModbusTcpPacket packet = new ModbusTcpPacket.Builder()
@@ -56,7 +66,7 @@ public class TcpWorker implements Runnable{
                     .build();
 
             byte[] raw = packet.toBytes();
-
+            view.addLog(packet.toString());
 
 
 
