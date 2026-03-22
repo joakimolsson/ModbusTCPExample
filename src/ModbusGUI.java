@@ -15,6 +15,9 @@ public class ModbusGUI extends JFrame {
         this.setLayout(null);
 
 
+
+
+
     }
 
 

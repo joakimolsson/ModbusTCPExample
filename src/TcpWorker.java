@@ -30,6 +30,10 @@ public class TcpWorker implements Runnable{
 
             // queue, blocking
             String item = queue.get();
+            //try { Thread.sleep(1000); } catch (InterruptedException ignored) {}
+            //String item = "test";
+
+
 
             if (item.equals(STOP_SIGNAL)) {
                 System.out.println("Closing connection. Quitting.");
@@ -39,12 +43,9 @@ public class TcpWorker implements Runnable{
 
             // convert to bytes
             byte[] payload = item.getBytes(java.nio.charset.StandardCharsets.US_ASCII);
-            int quantity = payload.length;
+            int quantity = payload.length/2;
             //
-            byte[] values = new byte[] {
-                    0x00, 0x0A,  // register 1
-                    0x00, 0x14   // register 2
-            };
+
 
             ModbusTcpPacket packet = new ModbusTcpPacket.Builder()
                     .transactionId((short) transactionId)
@@ -64,6 +65,7 @@ public class TcpWorker implements Runnable{
                 try {
                     dataOutputStream.write(raw);
                     dataOutputStream.flush();
+                    transactionId++;
                 } catch (IOException e) {
                     System.out.println("Connection lost. Reconnecting...");
                     closeConnection();
