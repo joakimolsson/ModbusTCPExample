@@ -5,7 +5,9 @@ import java.net.Socket;
 
 public class TcpWorker implements Runnable{
     private int destination_port = 502; // The server's listening port number.
-    private String destination_host = "localhost"; // The host address.
+    //private String destination_host = "localhost"; // The host address.
+    private String destination_host = "192.168.0.100"; // The host address.
+
     private Queue<String> queue;
     private java.net.Socket socket;
     private OutputStream outputStream;
@@ -32,9 +34,12 @@ public class TcpWorker implements Runnable{
             // queue, blocking
             String item = queue.get();
 
-            if (item.length()%2 != 0 ) {
-                item = item + " ";
-            }
+            // pad the string to 32 chars
+            item = item.format("%-" + 32 + "s", item);
+
+            //if (item.length()%2 != 0 ) {
+            //    item = item + " ";
+            //}
 
             //try { Thread.sleep(1000); } catch (InterruptedException ignored) {}
             //String item = "test";

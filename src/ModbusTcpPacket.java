@@ -120,6 +120,7 @@ public class ModbusTcpPacket {
         }
 
         public Builder payload(byte[] payload) {
+            swapBytes(payload);
             this.payload = payload;
             return this;
         }
@@ -134,5 +135,14 @@ public class ModbusTcpPacket {
             return new ModbusTcpPacket(this);
         }
     }
+
+    public static void swapBytes(byte[] data) {
+        for (int i = 0; i < data.length; i += 2) {
+            byte tmp = data[i];
+            data[i] = data[i + 1];
+            data[i + 1] = tmp;
+        }
+    }
+
 
 }

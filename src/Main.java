@@ -2,7 +2,7 @@ import javax.swing.*;
 
 public class Main {
     public static void main(String[] args) {
-        String host="localhost";
+        String host="192.168.0.100";
         int port=502;
         Queue<String> queue = new Queue<>();
 

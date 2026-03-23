@@ -1,4 +1,6 @@
 import javax.swing.*;
+import javax.swing.text.Document;
+import java.awt.*;
 
 public class ModbusGUI extends JFrame {
     private JLabel label;
@@ -18,17 +20,26 @@ public class ModbusGUI extends JFrame {
 
         textPane = new JTextPane();
         textPane.setEditable(false);
-        JScrollPane panel2 = new JScrollPane(textPane);
-        textPane.setBounds(50, 50, 800, 700);
+        JScrollPane scrollPane = new JScrollPane(this.textPane);
+        scrollPane.setVerticalScrollBarPolicy(22);
+        scrollPane.setHorizontalScrollBarPolicy(30);
+        scrollPane.setBounds(50, 50, 800, 700);
+        this.add(scrollPane);
 
-        this.add(textPane);
 
 
     }
 
-    public void addLog(String logEntry){
-        textPane.setText(textPane.getText() + logEntry);
-        textPane.setCaretPosition(textPane.getDocument().getLength());
+
+
+    public void addLog(String logEntry) {
+        try {
+            Document doc = textPane.getDocument();
+            doc.insertString(doc.getLength(), logEntry, null);
+            textPane.setCaretPosition(doc.getLength());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
 
