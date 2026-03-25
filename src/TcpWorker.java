@@ -58,7 +58,9 @@ public class TcpWorker implements Runnable{
                     .unitId((byte) 1)
                     .address(0)
                     .quantity(quantity)
+                    .functionCode(FunctionCode.WRITE_HOLDING_REGISTERS)
                     .payload(payload)
+                    .byteSwap(true)
                     .build();
 
             byte[] raw = packet.toBytes();
@@ -116,7 +118,7 @@ public class TcpWorker implements Runnable{
 
 
     /**
-     * Estabishes a new connection
+     * Establishes a new connection
      * @throws IOException thrown if it has problems establishing connecion
      */
     private void establishConnection() throws IOException {

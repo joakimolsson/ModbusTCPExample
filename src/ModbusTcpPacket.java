@@ -12,6 +12,9 @@ public class ModbusTcpPacket {
     private int quantity;
     private byte[] payload;
 
+    // Functioncode 16
+    private short staartAddress;
+
 
     private ModbusTcpPacket(Builder builder) {
         this.transactionId = builder.transactionId;
@@ -93,6 +96,8 @@ public class ModbusTcpPacket {
         private int address;
         private int quantity;
         private byte[] payload;
+        private boolean byteSwap = false;
+        private boolean wordSwap = false;
 
         public Builder transactionId(short id) {
             this.transactionId = id;
@@ -104,8 +109,8 @@ public class ModbusTcpPacket {
             return this;
         }
 
-        public Builder functionCode(byte functionCode) {
-            this.functionCode = functionCode;
+        public Builder functionCode(FunctionCode  functionCode) {
+            this.functionCode = functionCode.getFunctionCode();
             return this;
         }
 
@@ -120,8 +125,18 @@ public class ModbusTcpPacket {
         }
 
         public Builder payload(byte[] payload) {
-            swapBytes(payload);
             this.payload = payload;
+            return this;
+        }
+
+
+        public Builder byteSwap(Boolean byteSwap) {
+            this.byteSwap = byteSwap;
+            return this;
+        }
+
+        public Builder wordSwap(Boolean wordSwap) {
+            this.wordSwap = wordSwap;
             return this;
         }
 
@@ -132,10 +147,13 @@ public class ModbusTcpPacket {
             if (quantity <= 0) {
                 throw new IllegalStateException("Quantity must be > 0");
             }
+            if(byteSwap) {swapBytes(payload);}
+            if(wordSwap) {swapWords(payload);}
             return new ModbusTcpPacket(this);
         }
     }
 
+    // Byte swap
     public static void swapBytes(byte[] data) {
         for (int i = 0; i < data.length; i += 2) {
             byte tmp = data[i];
@@ -144,5 +162,19 @@ public class ModbusTcpPacket {
         }
     }
 
+    // WordSwap
+    public static void swapWords(byte[] data) {
+        for (int i = 0; i < data.length; i += 4) {
+            byte tmp1 = data[i];
+            byte tmp2 = data[i + 1];
+            byte tmp3 = data[i + 2];
+            byte tmp4 = data[i + 3];
+
+            data[i] = tmp3;
+            data[i + 1] = tmp4;
+            data[i + 2] = tmp1;
+            data[i + 3] = tmp2;
+        }
+    }
 
 }
