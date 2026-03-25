@@ -1,3 +1,4 @@
+import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
@@ -11,8 +12,10 @@ public class TcpWorker implements Runnable{
     private java.net.Socket socket;
     private OutputStream outputStream;
     private DataOutputStream dataOutputStream;
+    private DataInputStream dataInputStream;
     private final String STOP_SIGNAL = "STOP!!!";
     private int transactionId;
+    private byte[] buffer = new byte[1024];
     private ModbusGUI view;
 
     public TcpWorker(Queue q, String destination_host, int destination_port, ModbusGUI view) {
@@ -82,6 +85,26 @@ public class TcpWorker implements Runnable{
                 }
             }
 
+            // Sleep for 100ms
+            try { Thread.sleep(100); } catch (InterruptedException ignored) {}
+
+            // Get reply
+
+            try {
+                int bytesRead;
+
+                while ((bytesRead = dataInputStream.read(buffer)) != -1) {
+                    byte[] data = new byte[bytesRead];
+                    //System.arraycopy(buffer, 0, data, 0, bytesRead);
+                }
+
+
+            } catch (Exception e) {
+                view.addLog("ERROR: " + e.getMessage() + "\n");
+            }
+
+
+
         }
         System.out.println("main() - thread terminating: " + Thread.currentThread().getName());
     }
@@ -125,7 +148,7 @@ public class TcpWorker implements Runnable{
         socket = new Socket(destination_host, destination_port);
         outputStream = socket.getOutputStream();
         dataOutputStream = new DataOutputStream(socket.getOutputStream());
-
+        dataInputStream = new DataInputStream(socket.getInputStream());
         }
 
 
