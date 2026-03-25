@@ -12,8 +12,6 @@ public class ModbusTcpPacket {
     private int quantity;
     private byte[] payload;
 
-    // Functioncode 16
-    private short staartAddress;
 
 
     private ModbusTcpPacket(Builder builder) {
@@ -141,14 +139,14 @@ public class ModbusTcpPacket {
         }
 
         public ModbusTcpPacket build() {
-            if (payload == null) {
+            if (payload == null && (functionCode == (byte) 5 || functionCode == (byte) 6 || functionCode == (byte) 15 || functionCode == (byte) 16)) {
                 throw new IllegalStateException("Payload required");
             }
             if (quantity <= 0) {
                 throw new IllegalStateException("Quantity must be > 0");
             }
-            if(byteSwap) {swapBytes(payload);}
-            if(wordSwap) {swapWords(payload);}
+            if(byteSwap && payload != null) {swapBytes(payload);}
+            if(wordSwap && payload != null) {swapWords(payload);}
             return new ModbusTcpPacket(this);
         }
     }
