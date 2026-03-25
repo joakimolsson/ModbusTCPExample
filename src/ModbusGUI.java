@@ -5,11 +5,11 @@ import java.awt.*;
 public class ModbusGUI extends JFrame {
     private JLabel label;
     private JTextPane textPane;
-    private Queue<String> queue;
 
 
-    public ModbusGUI(Queue queue) {
-        queue = queue;
+    public ModbusGUI() {
+
+
         // Setting up the window:
         this.setSize(900, 800);
         this.setResizable(false);
@@ -17,7 +17,15 @@ public class ModbusGUI extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setLayout(null);
 
+        // Label
+        label = new JLabel("ModbusGUI");
+        //label.setBounds(100, 20, 300, 30);
+        label.setLocation(400, 20);
+        label.setSize(150, 20);
+        label.setVisible(true);
+        this.add(label);
 
+        // Text pane for logs
         textPane = new JTextPane();
         textPane.setEditable(false);
         JScrollPane scrollPane = new JScrollPane(this.textPane);
