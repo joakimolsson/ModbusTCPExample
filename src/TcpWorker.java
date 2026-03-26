@@ -89,20 +89,25 @@ public class TcpWorker implements Runnable{
             try { Thread.sleep(100); } catch (InterruptedException ignored) {}
 
             // Get reply
-
+/*
             try {
                 int bytesRead;
+                byte[] data;
+                String hex = "";
 
                 while ((bytesRead = dataInputStream.read(buffer)) != -1) {
-                    byte[] data = new byte[bytesRead];
-                    //System.arraycopy(buffer, 0, data, 0, bytesRead);
+                    data = new byte[bytesRead];
+                    System.arraycopy(buffer, 0, data, 0, bytesRead);
+                    hex = bytesToHex(data);
                 }
+
+                view.addLog("RX ← " + hex + "\n");
 
 
             } catch (Exception e) {
-                view.addLog("ERROR: " + e.getMessage() + "\n");
+                view.addLog("ERROR NO REPLY: " + e.getMessage() + "\n");
             }
-
+*/
 
 
         }
@@ -151,5 +156,13 @@ public class TcpWorker implements Runnable{
         dataInputStream = new DataInputStream(socket.getInputStream());
         }
 
+
+    private String bytesToHex(byte[] data) {
+        StringBuilder sb = new StringBuilder();
+        for (byte b : data) {
+            sb.append(String.format("%02X ", b));
+        }
+        return sb.toString().trim();
+    }
 
 }
